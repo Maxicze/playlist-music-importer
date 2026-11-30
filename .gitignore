@@ -1,0 +1,7 @@
+# Machine-specific files written by helper/install-windows.ps1
+helper/helper.cfg
+helper/run-visible.cmd
+helper/bin/
+# Release build
+dist/
+*.zip

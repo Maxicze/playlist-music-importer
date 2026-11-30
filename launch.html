@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Music Importer helper</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #1e1e24; color: #ddd; margin: 0;
+           display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; }
+    div { max-width: 560px; padding: 24px; }
+    a { color: #e0a040; }
+    small { opacity: .7; }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>🎵 Music Importer helper</h2>
+    <p>Uruchamiam program pomocniczy do pobierania muzyki.<br>
+       Jeśli przeglądarka zapyta – pozwól otworzyć <b>„Foundry Music Importer Helper”</b>.<br>
+       Potem możesz zamknąć tę kartę i wrócić do Foundry.</p>
+    <p><small>Starting the music download helper. If your browser asks, allow opening
+       “Foundry Music Importer Helper”. Then you can close this tab and go back to Foundry.</small></p>
+    <p><a id="again" href="foundry-music-helper://start">Uruchom ponownie / Start again</a>
+       &nbsp;·&nbsp; <a href="foundry-music-helper://open">Otwórz folder helpera / Open helper folder</a></p>
+    <p><small>Nic się nie dzieje? Uruchom jednorazowo <code>helper/install-windows.bat</code> z folderu modułu
+       (<code>Data/modules/playlist-music-importer/helper</code>).<br>
+       Nothing happens? Run <code>helper/install-windows.bat</code> from the module folder once.</small></p>
+  </div>
+  <script>
+    const action = new URLSearchParams(location.search).get("action") === "open" ? "open" : "start";
+    if (action === "open") {
+      document.querySelector("h2").textContent = "📂 Music Importer helper";
+      document.getElementById("again").textContent = "Otwórz ponownie / Open again";
+      document.getElementById("again").href = "foundry-music-helper://open";
+    }
+    location.href = "foundry-music-helper://" + action;
+  </script>
+</body>
+</html>

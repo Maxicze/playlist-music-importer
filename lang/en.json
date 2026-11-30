@@ -1,0 +1,208 @@
+{
+  "MUSICIMP": {
+    "Title": "Music Manager",
+    "OpenButton": "Music Manager",
+    "Keybinding": "Open Music Manager",
+    "Tab": {
+      "Library": "Playlists & editing",
+      "Local": "Import from computer",
+      "Online": "YouTube / SoundCloud"
+    },
+    "Search": "Search playlists…",
+    "CreatePlaylist": "New playlist",
+    "NewPlaylistName": "New Playlist",
+    "NewPlaylistOption": "➕ New playlist",
+    "NoPlaylists": "No playlists",
+    "NoPlaylistSelected": "Pick a playlist from the list or create a new one.",
+    "NoSounds": "This playlist is empty. Add tracks with the buttons above.",
+    "PlayAll": "Play",
+    "Stop": "Stop",
+    "OpenSheet": "Open native playlist configuration",
+    "DeletePlaylist": "Delete playlist",
+    "ConfirmDeletePlaylist": "Really delete the playlist <strong>{name}</strong>? Audio files on the server are not touched.",
+    "ConfirmDeleteSounds": "Remove {count} track(s) from the playlist? Audio files on the server are not touched.",
+    "Delete": "Delete",
+    "DeleteSelected": "Delete selected",
+    "SelectAll": "Select all",
+    "SelectNone": "Select none",
+    "PreviewLocal": "Preview locally (only you hear it)",
+    "MoveUp": "Move up",
+    "MoveDown": "Move down",
+    "AddServerFile": "File from server",
+    "AddLocal": "From computer",
+    "AddOnline": "From YouTube / SoundCloud",
+    "Browse": "Browse",
+    "Clear": "Clear",
+    "Options": "Options",
+    "Tasks": "Progress",
+    "ImportSummary": "Import finished: {added} added, {failed} failed.",
+    "Mode": {
+      "Disabled": "Soundboard (no auto-play)",
+      "Sequential": "Sequential",
+      "Shuffle": "Shuffle",
+      "Simultaneous": "Simultaneous"
+    },
+    "Sorting": {
+      "Alphabetical": "Alphabetical",
+      "Manual": "Manual"
+    },
+    "Field": {
+      "Mode": "Mode",
+      "Sorting": "Sorting",
+      "FadeMs": "Fade (ms)",
+      "FadeShort": "fade",
+      "Volume": "Volume",
+      "Repeat": "Repeat",
+      "Target": "Target playlist",
+      "NewName": "New playlist name",
+      "UploadDir": "Server folder",
+      "UploadDirHint": "Files go into a subfolder named after the playlist, e.g. music/Playlist_name/.",
+      "SkipDup": "Skip duplicates",
+      "Format": "Format / extension",
+      "Quality": "Quality"
+    },
+    "Format": {
+      "best": "Original (no conversion: webm/opus or m4a)",
+      "mp3": "MP3 (.mp3)",
+      "ogg": "OGG Vorbis (.ogg)",
+      "opus": "Opus (.opus)",
+      "m4a": "M4A / AAC (.m4a)",
+      "flac": "FLAC – lossless (.flac)",
+      "wav": "WAV – lossless, large (.wav)"
+    },
+    "FormatHint": {
+      "best": "Fastest with no quality loss – keeps the stream exactly as the site serves it.",
+      "mp3": "The most universal format, works everywhere.",
+      "ogg": "Good quality at a small size, works great in Foundry.",
+      "opus": "Best quality at the smallest size. Safari may have trouble with it.",
+      "m4a": "AAC – good quality and compatibility (Safari too).",
+      "flac": "Lossless, but the source (YouTube/SoundCloud) is lossy anyway – files will be big.",
+      "wav": "Uncompressed – very big files, usually unnecessary."
+    },
+    "Quality": {
+      "best": "Best (VBR 0)"
+    },
+    "Local": {
+      "Header": "Music from your computer",
+      "Hint": "Pick a whole folder (with subfolders) or individual files. They are uploaded to the Foundry server and added to a playlist.",
+      "Drop": "Drop music files or folders here",
+      "PickFolder": "Pick folder",
+      "PickFiles": "Pick files",
+      "Selected": "{count} files selected ({size})",
+      "RootName": "(root folder)",
+      "DefaultName": "Imported Music",
+      "Grouping": "Playlist creation",
+      "GroupSingle": "Everything into one playlist",
+      "GroupPerFolder": "One playlist per (sub)folder",
+      "Import": "Import ({count})",
+      "NoFiles": "No audio files selected.",
+      "SkippedNonAudio": "Skipped {count} files that are not supported audio.",
+      "GroupDone": "{added} of {total} added"
+    },
+    "Server": {
+      "Header": "Folder already on the server",
+      "Hint": "Create a playlist from files already in Foundry's data (e.g. uploaded via FTP). Uses the target/volume options from the left section.",
+      "Recursive": "Include subfolders",
+      "Pick": "Pick server folder",
+      "Empty": "This folder contains no audio files."
+    },
+    "Online": {
+      "Analyze": "Check link",
+      "BadUrl": "Paste a valid link (http/https).",
+      "Count": "{count} tracks",
+      "Import": "Download & import ({count})",
+      "NoEntries": "No tracks found at this link.",
+      "NothingSelected": "Select at least one track.",
+      "Notice": "Single tracks and whole playlists from YouTube, YouTube Music and SoundCloud are supported (plus other sites yt-dlp supports). Only download material you have the rights to (your own, freely licensed, etc.).",
+      "RemoveEntry": "Remove from list",
+      "RemoveChecked": "Remove selected from list",
+      "ClearAll": "Clear all",
+      "ListEmpty": "The list is empty."
+    },
+    "Helper": {
+      "Checking": "Checking helper connection…",
+      "Ok": "Helper connected (yt-dlp {version})",
+      "Bad": "Helper not reachable.",
+      "NoFfmpeg": "ffmpeg not found – only the “Original” format works",
+      "Recheck": "Check again",
+      "HowTo": "Helper does not start? One-time setup",
+      "Step1": "Open the module folder: <code>Data/modules/playlist-music-importer/helper</code> (on the computer you GM from).",
+      "Step2": "Double-click <code>install-windows.bat</code>. The installer explains what it will do and asks first. No admin rights needed; it uses Node.js or the Foundry app itself, and downloads yt-dlp, ffmpeg and deno on its own.",
+      "Step3": "Come back here and click “Start helper”. From now on the module starts it by itself (address: <code>{url}</code>).",
+      "Launching": "Starting the helper…",
+      "SetupRunning": "The helper is downloading its tools: {tool} {pct}%",
+      "Launch": "Start helper",
+      "RetrySetup": "Download missing tools",
+      "Manual": "Linux/macOS: install node, yt-dlp, ffmpeg and deno with your package manager and run <code>helper/start-helper.sh</code>.",
+      "ConsentTitle": "Run a program outside Foundry?",
+      "ConsentBody": "<p>Downloading from YouTube/SoundCloud needs a helper program that runs <strong>on your computer, outside Foundry</strong>:</p><ul><li>it starts a local server at <code>{url}</code> (reachable only from this computer),</li><li>on first start it downloads from official sources into <code>%LOCALAPPDATA%MusicImporterHelper</code>: yt-dlp (~18 MB), ffmpeg (~100 MB) and deno (~45 MB),</li><li>your browser may ask to allow opening “Foundry Music Importer Helper”.</li></ul><p>Your consent is remembered on this computer (you can turn this off in the module settings: “Start the helper automatically”).</p>",
+      "ConsentYes": "Start helper",
+      "AutoLaunching": "Music Manager: starting the helper program outside Foundry…",
+      "LaunchFailed": "Could not start the helper. Click “Open helper folder” and run install-windows.bat (once) or start-helper.bat.",
+      "OpenFolder": "Open helper folder",
+      "CopyPath": "Copy path",
+      "PathCopied": "Copied the helper folder path (relative to Foundry's data folder).",
+      "OpenFolderHint": "“Open helper folder” works after the one-time setup. If you have not set it up yet: type %LOCALAPPDATA%\\FoundryVTT\\Data\\modules\\playlist-music-importer\\helper into the Explorer address bar (Foundry's default data folder). Run start-helper.bat to start it by hand with a visible window."
+    },
+    "Stage": {
+      "queued": "queued",
+      "starting": "starting",
+      "downloading": "downloading",
+      "converting": "converting",
+      "uploading": "uploading to Foundry",
+      "scanning": "scanning",
+      "done": "done",
+      "error": "error",
+      "cancelled": "cancelled"
+    },
+    "Err": {
+      "GMOnly": "The Music Manager is GM only.",
+      "HelperUnreachable": "Cannot reach the helper at {url}. Is the helper running?",
+      "DownloadFailed": "Download failed.",
+      "NoYtdlp": "The helper is running but cannot find yt-dlp – click “Download missing tools”.",
+      "Upload": "Could not upload {name} to Foundry.",
+      "BadExt": "Foundry does not support the “{ext}” extension. Pick another format."
+    },
+    "Settings": {
+      "uploadSource": {
+        "Name": "File storage",
+        "Hint": "Where imported music is uploaded.",
+        "Data": "Foundry User Data",
+        "Forge": "The Forge (Assets Library)"
+      },
+      "uploadDir": {
+        "Name": "Default music folder",
+        "Hint": "Path within the data source, e.g. music. A subfolder is created for every playlist."
+      },
+      "helperUrl": {
+        "Name": "Helper address (YouTube/SoundCloud)",
+        "Hint": "Address of the local helper/server.js program running on the GM's computer."
+      },
+      "helperToken": {
+        "Name": "Helper token (optional)",
+        "Hint": "If you start the helper with --token YOUR_TOKEN, enter the same token here."
+      },
+      "defaultFormat": {
+        "Name": "Default download format",
+        "Hint": "File extension for tracks downloaded from YouTube/SoundCloud."
+      },
+      "defaultQuality": {
+        "Name": "Default quality",
+        "Hint": "Bitrate for lossy formats (mp3, ogg, opus, m4a)."
+      },
+      "defaultVolume": {
+        "Name": "Default volume of imported tracks",
+        "Hint": "0 – silent, 1 – maximum."
+      },
+      "concurrency": {
+        "Name": "Parallel downloads",
+        "Hint": "How many tracks to download from YouTube/SoundCloud at once."
+      },
+      "helperAutoLaunch": {
+        "Name": "Start the helper automatically",
+        "Hint": "When the helper is not running, the module starts it (after a one-time consent) when you open the YouTube/SoundCloud tab."
+      }
+    },
+    "Cancel": "Cancel"
+  }
+}

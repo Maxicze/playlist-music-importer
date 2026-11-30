@@ -1,0 +1,208 @@
+{
+  "MUSICIMP": {
+    "Title": "Menedżer muzyki",
+    "OpenButton": "Menedżer muzyki",
+    "Keybinding": "Otwórz menedżer muzyki",
+    "Tab": {
+      "Library": "Playlisty i edycja",
+      "Local": "Import z komputera",
+      "Online": "YouTube / SoundCloud"
+    },
+    "Search": "Szukaj playlist…",
+    "CreatePlaylist": "Nowa playlista",
+    "NewPlaylistName": "Nowa playlista",
+    "NewPlaylistOption": "➕ Nowa playlista",
+    "NoPlaylists": "Brak playlist",
+    "NoPlaylistSelected": "Wybierz playlistę z listy albo utwórz nową.",
+    "NoSounds": "Ta playlista jest pusta. Dodaj utwory przyciskami powyżej.",
+    "PlayAll": "Odtwórz",
+    "Stop": "Zatrzymaj",
+    "OpenSheet": "Otwórz natywne ustawienia playlisty",
+    "DeletePlaylist": "Usuń playlistę",
+    "ConfirmDeletePlaylist": "Na pewno usunąć playlistę <strong>{name}</strong>? Pliki audio na serwerze zostaną nietknięte.",
+    "ConfirmDeleteSounds": "Usunąć {count} utwór(ów) z playlisty? Pliki audio na serwerze zostaną nietknięte.",
+    "Delete": "Usuń",
+    "DeleteSelected": "Usuń zaznaczone",
+    "SelectAll": "Zaznacz wszystko",
+    "SelectNone": "Odznacz wszystko",
+    "PreviewLocal": "Odsłuchaj tylko u siebie",
+    "MoveUp": "W górę",
+    "MoveDown": "W dół",
+    "AddServerFile": "Plik z serwera",
+    "AddLocal": "Z komputera",
+    "AddOnline": "Z YouTube / SoundCloud",
+    "Browse": "Przeglądaj",
+    "Clear": "Wyczyść",
+    "Options": "Opcje",
+    "Tasks": "Postęp",
+    "ImportSummary": "Import zakończony: dodano {added}, błędy: {failed}.",
+    "Mode": {
+      "Disabled": "Soundboard (bez auto-odtwarzania)",
+      "Sequential": "Po kolei",
+      "Shuffle": "Losowo",
+      "Simultaneous": "Wszystkie naraz"
+    },
+    "Sorting": {
+      "Alphabetical": "Alfabetycznie",
+      "Manual": "Ręcznie"
+    },
+    "Field": {
+      "Mode": "Tryb",
+      "Sorting": "Sortowanie",
+      "FadeMs": "Wyciszanie (ms)",
+      "FadeShort": "fade",
+      "Volume": "Głośność",
+      "Repeat": "Zapętl",
+      "Target": "Docelowa playlista",
+      "NewName": "Nazwa nowej playlisty",
+      "UploadDir": "Folder na serwerze",
+      "UploadDirHint": "Pliki trafią do podfolderu o nazwie playlisty, np. music/Nazwa_playlisty/.",
+      "SkipDup": "Pomijaj duplikaty",
+      "Format": "Format / rozszerzenie",
+      "Quality": "Jakość"
+    },
+    "Format": {
+      "best": "Oryginalny (bez konwersji: webm/opus lub m4a)",
+      "mp3": "MP3 (.mp3)",
+      "ogg": "OGG Vorbis (.ogg)",
+      "opus": "Opus (.opus)",
+      "m4a": "M4A / AAC (.m4a)",
+      "flac": "FLAC – bezstratny (.flac)",
+      "wav": "WAV – bezstratny, duży (.wav)"
+    },
+    "FormatHint": {
+      "best": "Najszybciej i bez utraty jakości – zapisuje strumień w takiej postaci, w jakiej jest w serwisie.",
+      "mp3": "Najbardziej uniwersalny format, działa wszędzie.",
+      "ogg": "Dobra jakość przy małym rozmiarze, świetnie działa w Foundry.",
+      "opus": "Najlepsza jakość przy najmniejszym rozmiarze. Safari może mieć z nim problem.",
+      "m4a": "AAC – dobra jakość, dobra zgodność (także Safari).",
+      "flac": "Bezstratny, ale źródło (YouTube/SoundCloud) i tak jest stratne – pliki będą duże.",
+      "wav": "Nieskompresowany – bardzo duże pliki, zwykle niepotrzebne."
+    },
+    "Quality": {
+      "best": "Najlepsza (VBR 0)"
+    },
+    "Local": {
+      "Header": "Muzyka z komputera",
+      "Hint": "Wybierz cały folder (z podfolderami) albo pojedyncze pliki. Zostaną wysłane na serwer Foundry i dodane do playlisty.",
+      "Drop": "Przeciągnij tutaj pliki lub foldery z muzyką",
+      "PickFolder": "Wybierz folder",
+      "PickFiles": "Wybierz pliki",
+      "Selected": "Wybrano {count} plików ({size})",
+      "RootName": "(główny folder)",
+      "DefaultName": "Zaimportowana muzyka",
+      "Grouping": "Tworzenie playlist",
+      "GroupSingle": "Wszystko do jednej playlisty",
+      "GroupPerFolder": "Osobna playlista dla każdego (pod)folderu",
+      "Import": "Importuj ({count})",
+      "NoFiles": "Nie wybrano żadnych plików audio.",
+      "SkippedNonAudio": "Pominięto {count} plików, które nie są obsługiwanym audio.",
+      "GroupDone": "dodano {added} z {total}"
+    },
+    "Server": {
+      "Header": "Folder, który już jest na serwerze",
+      "Hint": "Utwórz playlistę z plików, które już leżą w danych Foundry (np. wgrane przez FTP). Używa ustawień celu/głośności z lewej sekcji.",
+      "Recursive": "Uwzględnij podfoldery",
+      "Pick": "Wybierz folder na serwerze",
+      "Empty": "W tym folderze nie ma plików audio."
+    },
+    "Online": {
+      "Analyze": "Sprawdź link",
+      "BadUrl": "Wklej poprawny link (http/https).",
+      "Count": "{count} utworów",
+      "Import": "Pobierz i importuj ({count})",
+      "NoEntries": "Nie znaleziono żadnych utworów pod tym linkiem.",
+      "NothingSelected": "Zaznacz przynajmniej jeden utwór.",
+      "Notice": "Obsługiwane są pojedyncze utwory i całe playlisty z YouTube, YouTube Music i SoundCloud (oraz inne serwisy obsługiwane przez yt-dlp). Pobieraj tylko materiały, do których masz prawa (własne, na wolnej licencji itp.).",
+      "RemoveEntry": "Usuń z listy",
+      "RemoveChecked": "Usuń zaznaczone z listy",
+      "ClearAll": "Wyczyść wszystko",
+      "ListEmpty": "Lista jest pusta."
+    },
+    "Helper": {
+      "Checking": "Sprawdzam połączenie z helperem…",
+      "Ok": "Helper połączony (yt-dlp {version})",
+      "Bad": "Brak połączenia z helperem.",
+      "NoFfmpeg": "nie znaleziono ffmpeg – działa tylko format „Oryginalny”",
+      "Recheck": "Sprawdź ponownie",
+      "HowTo": "Helper się nie uruchamia? Jednorazowa instalacja",
+      "Step1": "Otwórz folder modułu: <code>Data/modules/playlist-music-importer/helper</code> (na komputerze, na którym grasz jako MG).",
+      "Step2": "Uruchom dwuklikiem <code>install-windows.bat</code>. Instalator opisze, co zrobi, i zapyta o zgodę. Nie wymaga uprawnień administratora; użyje Node.js albo samej aplikacji Foundry, a yt-dlp, ffmpeg i deno pobierze sam.",
+      "Step3": "Wróć tutaj i kliknij „Uruchom helpera”. Od teraz moduł będzie go uruchamiał sam (adres: <code>{url}</code>).",
+      "Launching": "Uruchamiam helpera…",
+      "SetupRunning": "Helper pobiera swoje narzędzia: {tool} {pct}%",
+      "Launch": "Uruchom helpera",
+      "RetrySetup": "Pobierz brakujące narzędzia",
+      "Manual": "Linux/macOS: zainstaluj node, yt-dlp, ffmpeg i deno z menedżera pakietów i uruchom <code>helper/start-helper.sh</code>.",
+      "ConsentTitle": "Uruchomić program poza Foundry?",
+      "ConsentBody": "<p>Pobieranie z YouTube/SoundCloud wymaga programu pomocniczego, który działa <strong>na Twoim komputerze, poza Foundry</strong>:</p><ul><li>uruchomi lokalny serwer <code>{url}</code> (dostępny tylko z tego komputera),</li><li>przy pierwszym starcie pobierze z oficjalnych źródeł do <code>%LOCALAPPDATA%MusicImporterHelper</code>: yt-dlp (~18 MB), ffmpeg (~100 MB) i deno (~45 MB),</li><li>przeglądarka może zapytać o zgodę na otwarcie „Foundry Music Importer Helper”.</li></ul><p>Zgoda zostanie zapamiętana na tym komputerze (można ją wyłączyć w ustawieniach modułu: „Automatyczne uruchamianie helpera”).</p>",
+      "ConsentYes": "Uruchom helpera",
+      "AutoLaunching": "Menedżer muzyki: uruchamiam program pomocniczy poza Foundry…",
+      "LaunchFailed": "Nie udało się uruchomić helpera. Kliknij „Otwórz folder helpera” i uruchom install-windows.bat (jednorazowo) albo start-helper.bat.",
+      "OpenFolder": "Otwórz folder helpera",
+      "CopyPath": "Kopiuj ścieżkę",
+      "PathCopied": "Skopiowano ścieżkę folderu helpera (względem folderu danych Foundry).",
+      "OpenFolderHint": "„Otwórz folder helpera” działa po jednorazowej instalacji. Jeśli jeszcze nie instalowałeś: wpisz w pasku adresu Eksploratora %LOCALAPPDATA%\\FoundryVTT\\Data\\modules\\playlist-music-importer\\helper (domyślny folder danych Foundry). Do ręcznego startu z widocznym oknem służy start-helper.bat."
+    },
+    "Stage": {
+      "queued": "w kolejce",
+      "starting": "start",
+      "downloading": "pobieranie",
+      "converting": "konwersja",
+      "uploading": "wysyłanie do Foundry",
+      "scanning": "skanowanie",
+      "done": "gotowe",
+      "error": "błąd",
+      "cancelled": "anulowano"
+    },
+    "Err": {
+      "GMOnly": "Menedżer muzyki jest dostępny tylko dla MG.",
+      "HelperUnreachable": "Nie można połączyć się z helperem pod adresem {url}. Czy helper jest uruchomiony?",
+      "DownloadFailed": "Pobieranie nie powiodło się.",
+      "NoYtdlp": "Helper działa, ale nie znalazł yt-dlp – kliknij „Pobierz brakujące narzędzia”.",
+      "Upload": "Nie udało się wysłać pliku {name} do Foundry.",
+      "BadExt": "Foundry nie obsługuje rozszerzenia „{ext}”. Wybierz inny format."
+    },
+    "Settings": {
+      "uploadSource": {
+        "Name": "Miejsce zapisu plików",
+        "Hint": "Gdzie wysyłać zaimportowaną muzykę.",
+        "Data": "Dane użytkownika Foundry (Data)",
+        "Forge": "The Forge (Assets Library)"
+      },
+      "uploadDir": {
+        "Name": "Domyślny folder na muzykę",
+        "Hint": "Ścieżka względem źródła danych, np. music. Dla każdej playlisty tworzony jest podfolder."
+      },
+      "helperUrl": {
+        "Name": "Adres helpera (YouTube/SoundCloud)",
+        "Hint": "Adres lokalnego programu helper/server.js uruchomionego na komputerze MG."
+      },
+      "helperToken": {
+        "Name": "Token helpera (opcjonalnie)",
+        "Hint": "Jeśli uruchomisz helper z --token TWOJ_TOKEN, wpisz tu ten sam token."
+      },
+      "defaultFormat": {
+        "Name": "Domyślny format pobierania",
+        "Hint": "Rozszerzenie plików pobieranych z YouTube/SoundCloud."
+      },
+      "defaultQuality": {
+        "Name": "Domyślna jakość",
+        "Hint": "Bitrate dla formatów stratnych (mp3, ogg, opus, m4a)."
+      },
+      "defaultVolume": {
+        "Name": "Domyślna głośność importowanych utworów",
+        "Hint": "0 – cisza, 1 – maksimum."
+      },
+      "concurrency": {
+        "Name": "Równoległe pobierania",
+        "Hint": "Ile utworów pobierać jednocześnie z YouTube/SoundCloud."
+      },
+      "helperAutoLaunch": {
+        "Name": "Automatyczne uruchamianie helpera",
+        "Hint": "Gdy helper nie działa, moduł sam go uruchomi (po jednorazowej zgodzie) przy wejściu w zakładkę YouTube/SoundCloud."
+      }
+    },
+    "Cancel": "Anuluj"
+  }
+}
