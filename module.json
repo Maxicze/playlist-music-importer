@@ -1,8 +1,8 @@
 {
   "id": "playlist-music-importer",
-  "title": "Maxicze's Music Importer "title": "Music Importer & Playlist Manager" Playlist Manager",
+  "title": "Maxicze's Music Importer & Playlist Manager",
   "description": "Adds a music manager window (button in the Playlists tab) for editing playlists and importing music from local folders, YouTube and SoundCloud (via a small local helper using yt-dlp) with a choice of audio format. English and Polish.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "authors": [
     {
       "name": "Maxicze",
@@ -33,7 +33,7 @@
   ],
   "url": "https://github.com/Maxicze/playlist-music-importer",
   "manifest": "https://github.com/Maxicze/playlist-music-importer/releases/latest/download/module.json",
-  "download": "https://github.com/Maxicze/playlist-music-importer/releases/download/v1.1.1/playlist-music-importer.zip",
+  "download": "https://github.com/Maxicze/playlist-music-importer/releases/download/v1.1.2/playlist-music-importer.zip",
   "readme": "https://github.com/Maxicze/playlist-music-importer#readme",
   "bugs": "https://github.com/Maxicze/playlist-music-importer/issues"
 }

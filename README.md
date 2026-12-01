@@ -1,4 +1,4 @@
-# Maxicze's Music Importer # Music Importer & Playlist Manager Playlist Manager (Foundry VTT v12 / v13)
+# Maxicze's Music Importer & Playlist Manager (Foundry VTT v12 / v13)
 
 Moduł dodaje **Menedżer muzyki** – okno z trzema zakładkami, otwierane przyciskiem w zakładce **Playlisty** (tylko MG):
 
