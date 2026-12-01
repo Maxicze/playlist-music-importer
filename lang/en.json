@@ -117,7 +117,9 @@
       "RemoveEntry": "Remove from list",
       "RemoveChecked": "Remove selected from list",
       "ClearAll": "Clear all",
-      "ListEmpty": "The list is empty."
+      "ListEmpty": "The list is empty.",
+      "EditTitle": "Click to rename – the track and the file will get this name",
+      "Original": "Original name: {title}"
     },
     "Helper": {
       "Checking": "Checking helper connection…",
@@ -126,8 +128,8 @@
       "NoFfmpeg": "ffmpeg not found – only the “Original” format works",
       "Recheck": "Check again",
       "HowTo": "Helper does not start? One-time setup",
-      "Step1": "Open the module folder: <code>Data/modules/playlist-music-importer/helper</code> (on the computer you GM from).",
-      "Step2": "Double-click <code>install-windows.bat</code>. The installer explains what it will do and asks first. No admin rights needed; it uses Node.js or the Foundry app itself, and downloads yt-dlp, ffmpeg and deno on its own.",
+      "Step1": "Click <strong>“Download setup script”</strong> and open the downloaded <code>MusicImporter-helper.cmd</code> (your browser may ask whether to keep the file – choose “Keep”; Windows may show a warning – “More info” → “Run anyway”).",
+      "Step2": "The script finds the module on this computer by itself (or downloads the helper files from the Foundry server / GitHub), opens the folder in Explorer and asks whether to run the installer. The installer explains what it will do and needs no admin rights.",
       "Step3": "Come back here and click “Start helper”. From now on the module starts it by itself (address: <code>{url}</code>).",
       "Launching": "Starting the helper…",
       "SetupRunning": "The helper is downloading its tools: {tool} {pct}%",
@@ -142,7 +144,11 @@
       "OpenFolder": "Open helper folder",
       "CopyPath": "Copy path",
       "PathCopied": "Copied the helper folder path (relative to Foundry's data folder).",
-      "OpenFolderHint": "“Open helper folder” works after the one-time setup. If you have not set it up yet: type %LOCALAPPDATA%\\FoundryVTT\\Data\\modules\\playlist-music-importer\\helper into the Explorer address bar (Foundry's default data folder). Run start-helper.bat to start it by hand with a visible window."
+      "OpenFolderHint": "“Open helper folder” works when the helper is running or installed. If nothing happens, use “Download setup script”. By hand: type %LOCALAPPDATA%\\FoundryVTT\\Data\\modules\\playlist-music-importer\\helper into the Explorer address bar (Foundry's default data folder).",
+      "DownloadScript": "Download setup script",
+      "ScriptDownloaded": "Downloaded MusicImporter-helper.cmd – open it from the browser's download bar (or your Downloads folder). It finds the module, opens the helper folder in Explorer and offers to run the setup.",
+      "FolderOpened": "Opened the helper folder in Windows Explorer.",
+      "FolderViaLink": "The helper is not running – trying to open the folder through the link. If nothing happens, use “Download setup script”."
     },
     "Stage": {
       "queued": "queued",

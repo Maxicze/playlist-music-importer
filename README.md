@@ -30,7 +30,11 @@ Przeglądarka (i Foundry) nie potrafi sama pobierać z YouTube/SoundCloud, dlate
 
 ### Windows – jednorazowo jeden dwuklik, potem wszystko samo
 
-1. Uruchom dwuklikiem `helper/install-windows.bat`. Instalator opisze, co zrobi, i zapyta o zgodę (bez uprawnień administratora):
+1. W Foundry otwórz *Menedżer muzyki → YouTube / SoundCloud* i kliknij **„Pobierz skrypt instalacyjny”**. Otwórz pobrany
+   `MusicImporter-helper.cmd` – sam znajdzie moduł na tym komputerze (a gdy Foundry stoi gdzie indziej, pobierze pliki
+   helpera z serwera Foundry albo z GitHuba), otworzy folder w Eksploratorze i zapyta, czy uruchomić instalator.
+   (Można też ręcznie uruchomić `helper/install-windows.bat` z folderu modułu.)
+   Instalator opisze, co zrobi, i zapyta o zgodę (bez uprawnień administratora):
    - jako środowisko użyje zainstalowanego Node.js **albo samej aplikacji Foundry** (dopiero gdy nie ma żadnego, pobierze przenośny Node.js ~30 MB),
    - zarejestruje link `foundry-music-helper:` (HKCU), przez który moduł uruchamia helpera,
    - opcjonalnie doda helpera do autostartu Windows,
@@ -40,8 +44,11 @@ Przeglądarka (i Foundry) nie potrafi sama pobierać z YouTube/SoundCloud, dlate
    Przeglądarka może zapytać o otwarcie „Foundry Music Importer Helper” – zaznacz „zawsze zezwalaj”.
 3. yt-dlp aktualizuje się sam co 3 dni (YouTube często zmienia zabezpieczenia).
 
-W zakładce *YouTube / SoundCloud* jest przycisk 📂 **Otwórz folder helpera** (działa po instalacji) – otwiera
-`helper/` w Eksploratorze, żeby ręcznie uruchomić `start-helper.bat` albo ponownie `install-windows.bat`.
+W zakładce *YouTube / SoundCloud* jest przycisk 📂 **Otwórz folder helpera** (działa, gdy helper działa lub jest
+zainstalowany) – otwiera `helper/` w Eksploratorze, żeby ręcznie uruchomić `start-helper.bat` albo ponownie `install-windows.bat`.
+Log instalatora (przy problemach): `%TEMP%\music-importer-install.log`.
+
+Na liście utworów z linku można **kliknąć w nazwę i ją zmienić** – pod tą nazwą utwór trafi do playlisty i na serwer.
 
 Odinstalowanie: `helper/uninstall-windows.bat` (usuwa wpisy z rejestru i folder `%LOCALAPPDATA%\MusicImporterHelper`).
 Okno z logiem do diagnostyki: `helper/start-helper.bat`; log helpera działającego w tle: `%LOCALAPPDATA%\MusicImporterHelper\helper.log`.

@@ -167,3 +167,13 @@
 .music-importer .mi-entry-remove:hover { opacity: 1; color: var(--mi-bad); }
 .music-importer .mi-entry-remove.disabled { pointer-events: none; opacity: 0.2; }
 .music-importer .mi-col > .mi-row { margin-bottom: 4px; }
+.music-importer .mi-entries li { gap: 6px; padding: 2px 6px; }
+.music-importer .mi-entries input.mi-entry-title {
+  flex: 1; min-width: 0; height: 24px; background: transparent; border: 1px solid transparent; color: inherit;
+}
+.music-importer .mi-entries input.mi-entry-title:hover { border-color: var(--mi-border); }
+.music-importer .mi-entries input.mi-entry-title:focus { border-color: var(--mi-accent); background: rgba(0, 0, 0, 0.2); }
+.music-importer .mi-entries input.mi-entry-title.renamed { font-style: italic; color: var(--mi-accent); }
+.music-importer .mi-howto .mi-row { flex-wrap: wrap; }
+.music-importer .mi-howto .mi-row button { flex: 0 0 auto; width: auto; }
+.music-importer button.mi-primary-inline { font-weight: bold; border-color: var(--mi-accent); }

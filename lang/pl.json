@@ -117,7 +117,9 @@
       "RemoveEntry": "Usuń z listy",
       "RemoveChecked": "Usuń zaznaczone z listy",
       "ClearAll": "Wyczyść wszystko",
-      "ListEmpty": "Lista jest pusta."
+      "ListEmpty": "Lista jest pusta.",
+      "EditTitle": "Kliknij, aby zmienić nazwę – tak będzie się nazywał utwór i plik",
+      "Original": "Oryginalna nazwa: {title}"
     },
     "Helper": {
       "Checking": "Sprawdzam połączenie z helperem…",
@@ -126,8 +128,8 @@
       "NoFfmpeg": "nie znaleziono ffmpeg – działa tylko format „Oryginalny”",
       "Recheck": "Sprawdź ponownie",
       "HowTo": "Helper się nie uruchamia? Jednorazowa instalacja",
-      "Step1": "Otwórz folder modułu: <code>Data/modules/playlist-music-importer/helper</code> (na komputerze, na którym grasz jako MG).",
-      "Step2": "Uruchom dwuklikiem <code>install-windows.bat</code>. Instalator opisze, co zrobi, i zapyta o zgodę. Nie wymaga uprawnień administratora; użyje Node.js albo samej aplikacji Foundry, a yt-dlp, ffmpeg i deno pobierze sam.",
+      "Step1": "Kliknij <strong>„Pobierz skrypt instalacyjny”</strong> i otwórz pobrany plik <code>MusicImporter-helper.cmd</code> (przeglądarka może zapytać, czy zachować plik – wybierz „Zachowaj”; Windows może pokazać ostrzeżenie – „Więcej informacji” → „Uruchom mimo to”).",
+      "Step2": "Skrypt sam znajdzie moduł na tym komputerze (albo pobierze pliki helpera z serwera Foundry / GitHuba), otworzy folder w Eksploratorze i zapyta, czy uruchomić instalator. Instalator opisze, co zrobi, i nie wymaga uprawnień administratora.",
       "Step3": "Wróć tutaj i kliknij „Uruchom helpera”. Od teraz moduł będzie go uruchamiał sam (adres: <code>{url}</code>).",
       "Launching": "Uruchamiam helpera…",
       "SetupRunning": "Helper pobiera swoje narzędzia: {tool} {pct}%",
@@ -142,7 +144,11 @@
       "OpenFolder": "Otwórz folder helpera",
       "CopyPath": "Kopiuj ścieżkę",
       "PathCopied": "Skopiowano ścieżkę folderu helpera (względem folderu danych Foundry).",
-      "OpenFolderHint": "„Otwórz folder helpera” działa po jednorazowej instalacji. Jeśli jeszcze nie instalowałeś: wpisz w pasku adresu Eksploratora %LOCALAPPDATA%\\FoundryVTT\\Data\\modules\\playlist-music-importer\\helper (domyślny folder danych Foundry). Do ręcznego startu z widocznym oknem służy start-helper.bat."
+      "OpenFolderHint": "„Otwórz folder helpera” działa, gdy helper jest uruchomiony albo zainstalowany. Jeśli nic się nie dzieje – użyj „Pobierz skrypt instalacyjny”. Ręcznie: wpisz w pasku adresu Eksploratora %LOCALAPPDATA%\\FoundryVTT\\Data\\modules\\playlist-music-importer\\helper (domyślny folder danych Foundry).",
+      "DownloadScript": "Pobierz skrypt instalacyjny",
+      "ScriptDownloaded": "Pobrano MusicImporter-helper.cmd – otwórz go z paska pobierania przeglądarki (lub z folderu Pobrane). Znajdzie moduł, otworzy folder helpera w Eksploratorze i zaproponuje instalację.",
+      "FolderOpened": "Otworzono folder helpera w Eksploratorze Windows.",
+      "FolderViaLink": "Helper nie działa – próbuję otworzyć folder przez link. Jeśli nic się nie stanie, użyj „Pobierz skrypt instalacyjny”."
     },
     "Stage": {
       "queued": "w kolejce",

@@ -15,13 +15,29 @@ export function esc(value) {
 }
 
 /** FilePicker class: v13 namespaced implementation, v12 global. */
+// Note: in v12 FilePicker / AudioHelper are top-level `class` declarations of Foundry's classic
+// scripts. Those are global bindings, but NOT properties of globalThis, so they must be read by
+// their bare name (guarded with typeof), never as globalThis.FilePicker.
 export function getFP() {
-  return foundry.applications?.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+  const v13 = foundry.applications?.apps?.FilePicker;
+  if (v13) return v13.implementation ?? v13;
+  // eslint-disable-next-line no-undef
+  if (typeof FilePicker !== "undefined") return FilePicker.implementation ?? FilePicker;
+  throw new Error("FilePicker is not available in this Foundry version.");
 }
 
 /** AudioHelper class (foundry.audio exists in v12 and v13). */
 export function getAH() {
-  return foundry.audio?.AudioHelper ?? globalThis.AudioHelper;
+  if (foundry.audio?.AudioHelper) return foundry.audio.AudioHelper;
+  // eslint-disable-next-line no-undef
+  return typeof AudioHelper !== "undefined" ? AudioHelper : undefined;
+}
+
+/** URL path inside this Foundry server (respects a route prefix). */
+export function routePath(path) {
+  // eslint-disable-next-line no-undef
+  const fn = foundry.utils?.getRoute ?? (typeof getRoute === "function" ? getRoute : null);
+  return fn ? fn(path) : `/${path}`;
 }
 
 const FALLBACK_AUDIO = {

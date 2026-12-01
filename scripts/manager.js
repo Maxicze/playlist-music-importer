@@ -1,6 +1,6 @@
 import {
   MODULE_ID, t, esc, setting, getFP, getAH, audioExtensions, extOf, isAudio, mimeFor,
-  safeFileName, stripExt, joinPath, soundNameFromPath, fmtDuration, fmtBytes, ensureDirectory,
+  safeFileName, stripExt, routePath, joinPath, soundNameFromPath, fmtDuration, fmtBytes, ensureDirectory,
   uploadFile, sortedSounds, nextSort, createPlaylist, runPool, uniqueName
 } from "./util.js";
 import { HelperClient } from "./helper-client.js";
@@ -77,7 +77,19 @@ export class MusicManager extends ApplicationV2 {
       importServerFolder() { return this._pickServerFolder(); },
       helperCheck() { return this._checkHelper(true); },
       helperLaunch() { return this._launchHelper(true); },
-      helperOpenFolder() { this._openLaunchPage("open"); },
+      async helperOpenFolder() {
+        try {
+          // Helper running: it opens Explorer itself (works even without the link registration).
+          await this.helper.openFolder();
+          ui.notifications.info(t("Helper.FolderOpened"));
+        } catch {
+          this._openLaunchPage("open");
+          ui.notifications.info(t("Helper.FolderViaLink"));
+        }
+      },
+      async downloadBootstrap() {
+        try { await this._downloadBootstrap(); } catch (err) { ui.notifications.error(err.message); }
+      },
       async copyHelperPath() {
         const text = "Data/modules/playlist-music-importer/helper";
         try {
@@ -435,9 +447,10 @@ export class MusicManager extends ApplicationV2 {
       ? `<button type="button" class="mi-launch" data-action="helperLaunch"><i class="fas fa-power-off"></i> ${t("Helper.Launch")}</button>` : "";
     const setupBtn = reachable && !hs.ok && setupState !== "running"
       ? `<button type="button" class="mi-launch" data-action="helperSetup"><i class="fas fa-download"></i> ${t("Helper.RetrySetup")}</button>` : "";
-    const howto = hs && !hs.ok && !reachable && !this._launching ? `<details class="mi-howto" ${this._launchFailed ? "open" : ""}><summary>${t("Helper.HowTo")}</summary>
+    const howto = hs && !hs.ok && !reachable && !this._launching ? `<details class="mi-howto" open><summary>${t("Helper.HowTo")}</summary>
         <ol><li>${t("Helper.Step1")}</li><li>${t("Helper.Step2")}</li><li>${t("Helper.Step3", { url: esc(this.helper.base) })}</li></ol>
         <div class="mi-row">
+          <button type="button" class="mi-primary-inline" data-action="downloadBootstrap"><i class="fas fa-file-arrow-down"></i> ${t("Helper.DownloadScript")}</button>
           <button type="button" data-action="helperOpenFolder"><i class="fas fa-folder-open"></i> ${t("Helper.OpenFolder")}</button>
           <button type="button" data-action="copyHelperPath"><i class="fas fa-copy"></i> ${t("Helper.CopyPath")}</button>
         </div>
@@ -448,10 +461,11 @@ export class MusicManager extends ApplicationV2 {
     const info = O.info;
     if (info) {
       const checked = info.entries.filter(e => e.checked).length;
-      const entries = info.entries.map((e, i) => `<li><label>
+      const entries = info.entries.map((e, i) => `<li>
           <input type="checkbox" data-entry="${i}" ${e.checked ? "checked" : ""}>
-          <span class="mi-entry-title">${esc(e.title)}</span>
-          <span class="mi-dur">${fmtDuration(e.duration)}</span></label>
+          <input type="text" class="mi-entry-title ${e.renamed ? "renamed" : ""}" data-entry-title="${i}" value="${esc(e.title)}"
+            ${this.busy ? "disabled" : ""} data-tooltip="${esc(e.renamed ? t("Online.Original", { title: e.originalTitle }) : t("Online.EditTitle"))}">
+          <span class="mi-dur">${fmtDuration(e.duration)}</span>
           <a class="mi-entry-remove ${this.busy ? "disabled" : ""}" data-action="removeEntry" data-index="${i}" data-tooltip="${t("Online.RemoveEntry")}"><i class="fas fa-xmark"></i></a></li>`).join("")
         || `<li class="mi-empty">${t("Online.ListEmpty")}</li>`;
       const targetExisting = O.target !== "new" && game.playlists.get(O.target);
@@ -568,6 +582,17 @@ export class MusicManager extends ApplicationV2 {
 
   _onInput(ev) {
     const el = ev.target;
+    if (el.dataset.entryTitle !== undefined) {
+      // Editable track name in the YouTube/SoundCloud list - used as the sound and file name.
+      const entry = this.miState.online.info?.entries[Number(el.dataset.entryTitle)];
+      if (entry) {
+        entry.originalTitle ??= entry.title;
+        entry.title = el.value;
+        entry.renamed = el.value.trim() !== entry.originalTitle;
+        el.classList.toggle("renamed", entry.renamed);
+      }
+      return;
+    }
     if (el.dataset.bind && (el.type !== "checkbox") && (el.tagName !== "SELECT")) this._setBound(el);
     if (el.classList.contains("mi-filter")) {
       const f = el.value.trim().toLowerCase();
@@ -963,10 +988,30 @@ export class MusicManager extends ApplicationV2 {
     }
   }
 
+  /**
+   * Download "MusicImporter-helper.cmd": a script that finds this module's helper folder on the
+   * computer (or downloads it from this Foundry server / GitHub), opens it in Explorer and offers
+   * to run the installer. Works even when nothing has been installed yet.
+   */
+  async _downloadBootstrap() {
+    const res = await fetch(routePath(`modules/${MODULE_ID}/helper/bootstrap.cmd`), { cache: "no-store" });
+    if (!res.ok) throw new Error(`bootstrap.cmd: HTTP ${res.status}`);
+    const origin = new URL(routePath(""), window.location.href).href.replace(/\/+$/, "");
+    const text = (await res.text()).replace("__FOUNDRY_URL__", origin).replace(/\r?\n/g, "\r\n");
+    const url = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "MusicImporter-helper.cmd";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    ui.notifications.info(t("Helper.ScriptDownloaded"), { permanent: true });
+  }
+
   /** Open the launch page, which hands "foundry-music-helper://<action>" to Windows. */
   _openLaunchPage(action) {
-    const route = foundry.utils.getRoute ?? globalThis.getRoute;
-    const url = new URL(route(`modules/${MODULE_ID}/launch.html`), window.location.href);
+    const url = new URL(routePath(`modules/${MODULE_ID}/launch.html`), window.location.href);
     url.searchParams.set("action", action);
     window.open(url.href, "_blank");
   }
@@ -1020,7 +1065,10 @@ export class MusicManager extends ApplicationV2 {
     this.render();
     try {
       const info = await this.helper.info(url);
-      for (const e of info.entries) e.checked = true;
+      for (const e of info.entries) {
+        e.checked = true;
+        e.originalTitle = e.title;
+      }
       O.info = info;
       O.name = info.title ?? "";
       if (!info.entries.length) ui.notifications.warn(t("Online.NoEntries"));
@@ -1049,7 +1097,9 @@ export class MusicManager extends ApplicationV2 {
       await ensureDirectory(source, dir);
       const used = new Set();
       const sortBase = nextSort(playlist);
-      const tasks = entries.map(e => this._addTask(e.title));
+      // The (possibly edited) name shown in the list becomes the sound and file name.
+      const nameOf = e => (e.title ?? "").trim() || e.originalTitle || "Track";
+      const tasks = entries.map(e => this._addTask(nameOf(e)));
       const format = O.format;
       const quality = LOSSLESS.has(format) ? null : O.quality;
 
@@ -1067,7 +1117,7 @@ export class MusicManager extends ApplicationV2 {
           const { blob, ext: headerExt } = await this.helper.file(jobId);
           const ext = (headerExt || job.ext || "").toLowerCase();
           if (!(ext in audioExtensions())) throw new Error(t("Err.BadExt", { ext }));
-          const title = job.title || entry.title || "Track";
+          const title = nameOf(entry) || job.title;
           const fname = uniqueName(safeFileName(title), ext, used);
           const path = await uploadFile(source, dir, new File([blob], fname, { type: mimeFor(ext) }));
           await playlist.createEmbeddedDocuments("PlaylistSound", [{

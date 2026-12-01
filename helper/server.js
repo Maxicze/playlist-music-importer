@@ -544,6 +544,21 @@ const server = http.createServer(async (req, res) => {
       return setTimeout(shutdown, 200);
     }
 
+    // Open the helper folder (with the installer selected) in the system file manager.
+    if (parts[0] === "open-folder" && req.method === "POST") {
+      const installer = path.join(__dirname, "install-windows.bat");
+      let child;
+      if (IS_WIN) {
+        child = spawn("explorer.exe", [`/select,"${installer}"`],
+          { detached: true, stdio: "ignore", windowsVerbatimArguments: true });
+      } else {
+        child = spawn(process.platform === "darwin" ? "open" : "xdg-open", [__dirname], { detached: true, stdio: "ignore" });
+      }
+      child.on("error", () => {});
+      child.unref();
+      return sendJson(res, 200, { ok: true, path: __dirname });
+    }
+
     if (setup.state === "running") {
       return sendJson(res, 503, { error: `The helper is still downloading its tools (${setup.step ?? ""}). Try again in a moment.` });
     }

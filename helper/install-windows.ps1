@@ -20,6 +20,18 @@ $ProgressPreference = "SilentlyContinue"
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+# Everything the installer prints also goes to a log file, so problems can be diagnosed.
+$InstallLog = Join-Path $env:TEMP "music-importer-install.log"
+try { Start-Transcript -Path $InstallLog -Force | Out-Null } catch { }
+trap {
+  Write-Host ""
+  Write-Host "BLAD / ERROR: $($_.Exception.Message)" -ForegroundColor Red
+  Write-Host "  w / at: $($_.InvocationInfo.PositionMessage)" -ForegroundColor DarkRed
+  Write-Host "Log instalacji / Install log: $InstallLog" -ForegroundColor Yellow
+  try { Stop-Transcript | Out-Null } catch { }
+  exit 1
+}
+
 $HelperDir = $PSScriptRoot
 $ServerJs  = Join-Path $HelperDir "server.js"
 $MiHome    = Join-Path $env:LOCALAPPDATA "MusicImporterHelper"
@@ -249,3 +261,5 @@ while ((Get-Date) -lt $deadline) {
   }
 }
 Say "Narzedzia / Tools: $(Join-Path $homeReal 'bin')   Log: $log"
+Say "Log instalacji / Install log: $InstallLog"
+try { Stop-Transcript | Out-Null } catch { }

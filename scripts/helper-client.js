@@ -42,6 +42,10 @@ export class HelperClient {
     return this._json("/health", { timeout: 4000 });
   }
 
+  openFolder() {
+    return this._json("/open-folder", { method: "POST", body: {}, timeout: 3000 });
+  }
+
   setup() {
     return this._json("/setup", { method: "POST", body: {} });
   }
