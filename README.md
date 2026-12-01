@@ -8,6 +8,8 @@ Moduł dodaje **Menedżer muzyki** – okno z trzema zakładkami, otwierane przy
 | **Import z komputera** | wybór całego folderu (z podfolderami), pojedynczych plików lub przeciągnięcie ich na okno; pliki są wysyłane na serwer Foundry i dodawane do playlisty – jedna playlista albo **osobna playlista dla każdego podfolderu**; dodatkowo: utworzenie playlisty z folderu, który już jest na serwerze |
 | **YouTube / SoundCloud** | wklejasz link do utworu albo całej playlisty/albumu, wybierasz utwory, **format (mp3, ogg, opus, m4a, flac, wav lub oryginalny)** i jakość, a moduł pobiera, konwertuje, wysyła do Foundry i tworzy playlistę |
 
+**Integracja z Maxicze's Radio Stations:** jeśli moduł radia jest włączony, w zakładkach importu (z komputera, z folderu na serwerze, z YouTube/SoundCloud) pojawia się opcja **Utwórz stację radiową**. Po jej zaznaczeniu import zawsze trafia do nowej playlisty, a kliknięcie *Importuj* najpierw otwiera formularz nowej stacji (nazwa, częstotliwość, kolejność, kolor, logo) – zamiast listy playlist widać w nim playlistę, która powstanie z importu. Po zakończeniu importu stacja jest tworzona automatycznie. Anulowanie formularza anuluje import.
+
 Dodatkowo: skrót klawiszowy (do ustawienia w *Configure Controls*) i API `game.modules.get("playlist-music-importer").api.open()`.
 
 ## Instalacja modułu

@@ -14,6 +14,13 @@ const DENSITY = () => CONST.SORT_INTEGER_DENSITY ?? 100000;
 const MANUAL = () => CONST.PLAYLIST_SORT_MODES?.MANUAL ?? "m";
 const ALPHA = () => CONST.PLAYLIST_SORT_MODES?.ALPHABETICAL ?? "a";
 
+/** API of "Maxicze's Radio Stations" when it is active and new enough to create stations from an import. */
+function radioApi() {
+  const mod = game.modules.get("radio-stations");
+  const api = mod?.active ? mod.api : null;
+  return (api?.promptStation && api?.createStation) ? api : null;
+}
+
 export class MusicManager extends ApplicationV2 {
   static _instance = null;
 
@@ -147,11 +154,11 @@ export class MusicManager extends ApplicationV2 {
       filter: "",
       local: {
         files: [], grouping: "single", target: "new", name: "", dir,
-        volume: vol, repeat: false, skipDup: true, serverRecursive: false
+        volume: vol, repeat: false, skipDup: true, serverRecursive: false, radio: false
       },
       online: {
         url: "", info: null, format: setting("defaultFormat"), quality: setting("defaultQuality"),
-        target: "new", name: "", dir, volume: vol, repeat: false
+        target: "new", name: "", dir, volume: vol, repeat: false, radio: false
       }
     };
     this.scheduleRefresh = foundry.utils.debounce(() => {
@@ -242,6 +249,44 @@ export class MusicManager extends ApplicationV2 {
         <input type="range" min="0" max="1" step="0.05" value="${value}" data-bind="${bind}" data-type="number">
         <span class="mi-out">${Math.round(value * 100)}%</span>
       </div></div>`;
+  }
+
+  /** "Create a radio station" checkbox (only when the Radio Stations module is available). */
+  _radioField(target, value) {
+    if (!radioApi()) return "";
+    return `<div class="form-group mi-radio-field">
+      <label><i class="fas fa-tower-broadcast"></i> ${t("Radio.Create")}</label>
+      <div class="form-fields"><input type="checkbox" data-bind="${target}.radio" data-rerender ${value ? "checked" : ""}></div>
+      <p class="hint">${t("Radio.Hint")}</p></div>`;
+  }
+
+  /** Whether this import should end with a radio station (forces a new playlist). */
+  _wantsRadio(st) {
+    return !!(st.radio && radioApi());
+  }
+
+  /** Ask for the station settings before importing. Resolves to the settings, or null when cancelled. */
+  async _promptRadio(name, playlistNames) {
+    try {
+      return await radioApi().promptStation({ name, playlistNames });
+    } catch (err) {
+      console.error(`${MODULE_ID} | radio prompt`, err);
+      ui.notifications.error(err.message);
+      return null;
+    }
+  }
+
+  /** Create the radio station from the playlists the import produced (only those that got sounds). */
+  async _createRadio(station, playlists) {
+    const ids = [...new Set(playlists.filter(p => p && game.playlists.has(p.id) && p.sounds.size).map(p => p.id))];
+    if (!ids.length) return ui.notifications.warn(t("Radio.NoTracks"));
+    try {
+      const created = await radioApi()?.createStation(station, ids);
+      if (created) ui.notifications.info(t("Radio.Created", { name: created.name, freq: Number(created.frequency).toFixed(1) }));
+    } catch (err) {
+      console.error(`${MODULE_ID} | radio create`, err);
+      ui.notifications.error(err.message);
+    }
   }
 
   _dirField(target, value) {
@@ -369,7 +414,8 @@ export class MusicManager extends ApplicationV2 {
         <ul class="mi-scroll" data-keep-scroll="localgroups">${groups}</ul></div>`;
     }
     const single = L.grouping === "single";
-    const targetExisting = single && L.target !== "new" && game.playlists.get(L.target);
+    const radio = this._wantsRadio(L);
+    const targetExisting = single && !radio && L.target !== "new" && game.playlists.get(L.target);
 
     return `<div class="mi-cols">
       <div class="mi-col">
@@ -396,7 +442,8 @@ export class MusicManager extends ApplicationV2 {
             <option value="perFolder" ${!single ? "selected" : ""}>${t("Local.GroupPerFolder")}</option>
           </select></div>
         </div>
-        ${single ? `<div class="form-group">
+        ${this._radioField("local", L.radio)}
+        ${single && !radio ? `<div class="form-group">
           <label>${t("Field.Target")}</label>
           <div class="form-fields"><select data-bind="local.target" data-rerender>${this._playlistOptions(L.target)}</select></div>
         </div>` : ""}
@@ -411,7 +458,7 @@ export class MusicManager extends ApplicationV2 {
         <div class="form-group"><label>${t("Field.SkipDup")}</label>
           <div class="form-fields"><input type="checkbox" data-bind="local.skipDup" ${L.skipDup ? "checked" : ""}></div></div>
         <button type="button" class="mi-primary" data-action="importLocal" ${this.busy || !L.files.length ? "disabled" : ""}>
-          <i class="fas fa-upload"></i> ${t("Local.Import", { count: L.files.length })}</button>
+          <i class="fas ${radio ? "fa-tower-broadcast" : "fa-upload"}"></i> ${t(radio ? "Local.ImportRadio" : "Local.Import", { count: L.files.length })}</button>
         <hr>
         <h3><i class="fas fa-server"></i> ${t("Server.Header")}</h3>
         <p class="hint">${t("Server.Hint")}</p>
@@ -468,7 +515,8 @@ export class MusicManager extends ApplicationV2 {
           <span class="mi-dur">${fmtDuration(e.duration)}</span>
           <a class="mi-entry-remove ${this.busy ? "disabled" : ""}" data-action="removeEntry" data-index="${i}" data-tooltip="${t("Online.RemoveEntry")}"><i class="fas fa-xmark"></i></a></li>`).join("")
         || `<li class="mi-empty">${t("Online.ListEmpty")}</li>`;
-      const targetExisting = O.target !== "new" && game.playlists.get(O.target);
+      const radio = this._wantsRadio(O);
+      const targetExisting = !radio && O.target !== "new" && game.playlists.get(O.target);
       const fmtOpts = FORMATS.map(f => `<option value="${f}" ${O.format === f ? "selected" : ""}>${t(`Format.${f}`)}</option>`).join("");
       const qOpts = QUALITIES.map(q => `<option value="${q}" ${O.quality === q ? "selected" : ""}>${q === "0" ? t("Quality.best") : `${q.replace("K", "")} kbps`}</option>`).join("");
       infoHtml = `<div class="mi-cols">
@@ -492,8 +540,9 @@ export class MusicManager extends ApplicationV2 {
           <div class="form-group"><label>${t("Field.Quality")}</label>
             <div class="form-fields"><select data-bind="online.quality" ${LOSSLESS.has(O.format) ? "disabled" : ""}>${qOpts}</select></div>
             <p class="hint">${t(`FormatHint.${O.format}`)}</p></div>
-          <div class="form-group"><label>${t("Field.Target")}</label>
-            <div class="form-fields"><select data-bind="online.target" data-rerender>${this._playlistOptions(O.target)}</select></div></div>
+          ${this._radioField("online", O.radio)}
+          ${!radio ? `<div class="form-group"><label>${t("Field.Target")}</label>
+            <div class="form-fields"><select data-bind="online.target" data-rerender>${this._playlistOptions(O.target)}</select></div></div>` : ""}
           ${!targetExisting ? `<div class="form-group"><label>${t("Field.NewName")}</label>
             <div class="form-fields"><input type="text" value="${esc(O.name)}" data-bind="online.name"></div></div>` : ""}
           ${this._dirField("online", O.dir)}
@@ -501,7 +550,7 @@ export class MusicManager extends ApplicationV2 {
           <div class="form-group"><label>${t("Field.Repeat")}</label>
             <div class="form-fields"><input type="checkbox" data-bind="online.repeat" ${O.repeat ? "checked" : ""}></div></div>
           <button type="button" class="mi-primary" data-action="importOnline" ${this.busy || !hs?.ok ? "disabled" : ""}>
-            <i class="fas fa-download"></i> <span class="mi-online-count">${t("Online.Import", { count: checked })}</span></button>
+            <i class="fas ${radio ? "fa-tower-broadcast" : "fa-download"}"></i> <span class="mi-online-count">${t(radio ? "Online.ImportRadio" : "Online.Import", { count: checked })}</span></button>
         </div>
       </div>`;
     }
@@ -616,7 +665,7 @@ export class MusicManager extends ApplicationV2 {
       if (entry) entry.checked = el.checked;
       const count = this.miState.online.info?.entries.filter(e => e.checked).length ?? 0;
       const label = this.element.querySelector(".mi-online-count");
-      if (label) label.textContent = t("Online.Import", { count });
+      if (label) label.textContent = t(this._wantsRadio(this.miState.online) ? "Online.ImportRadio" : "Online.Import", { count });
       const removeBtn = this.element.querySelector('[data-action="removeChecked"]');
       if (removeBtn) removeBtn.disabled = this.busy || !count;
       return;
@@ -832,7 +881,7 @@ export class MusicManager extends ApplicationV2 {
         return { name: dupe && g.key ? g.key.replaceAll("/", " - ") : last[i], playlist: null, files: g.files };
       });
     } else {
-      const existing = (L.target !== "new") ? game.playlists.get(L.target) : null;
+      const existing = (!this._wantsRadio(L) && L.target !== "new") ? game.playlists.get(L.target) : null;
       plan = [{
         name: existing?.name ?? (L.name.trim() || t("Local.DefaultName")),
         playlist: existing,
@@ -840,11 +889,18 @@ export class MusicManager extends ApplicationV2 {
       }];
     }
 
+    let station = null;
+    if (this._wantsRadio(L)) {
+      station = await this._promptRadio(plan[0].name, plan.map(g => g.name));
+      if (!station) return;
+    }
+
     this.busy = true;
     this.render();
     let added = 0;
     let failed = 0;
     let lastPlaylist = null;
+    const playlists = [];
     try {
       const tasks = plan.map(g => this._addTask(g.name));
       for (const [gi, g] of plan.entries()) {
@@ -853,6 +909,7 @@ export class MusicManager extends ApplicationV2 {
         try {
           const playlist = g.playlist ?? await createPlaylist(g.name);
           lastPlaylist = playlist;
+          playlists.push(playlist);
           const dir = joinPath(baseDir, safeFileName(playlist.name, 60));
           await ensureDirectory(source, dir);
           const existingPaths = new Set(playlist.sounds.map(s => s.path));
@@ -902,6 +959,7 @@ export class MusicManager extends ApplicationV2 {
       const msg = t("ImportSummary", { added, failed });
       if (failed) ui.notifications.warn(msg);
       else ui.notifications.info(msg);
+      if (station) await this._createRadio(station, playlists);
     } finally {
       this.busy = false;
       this.render();
@@ -929,15 +987,21 @@ export class MusicManager extends ApplicationV2 {
       if (L.serverRecursive) for (const sub of res.dirs ?? []) files = files.concat(await collect(sub));
       return files;
     };
+    const folderName = soundNameFromPath(`${dir.replace(/\/+$/, "")}.x`) || t("Local.DefaultName");
+    const radio = this._wantsRadio(L);
+    let station = null;
+    if (radio) {
+      station = await this._promptRadio(folderName, [folderName]);
+      if (!station) return;
+    }
     this.busy = true;
     this.render();
-    const folderName = soundNameFromPath(`${dir.replace(/\/+$/, "")}.x`) || t("Local.DefaultName");
     const task = this._addTask(folderName);
     try {
       this._updateTask(task, { status: "running", stage: t("Stage.scanning") });
       const files = (await collect(dir)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
       if (!files.length) throw new Error(t("Server.Empty"));
-      const existing = (L.grouping === "single" && L.target !== "new") ? game.playlists.get(L.target) : null;
+      const existing = (!radio && L.grouping === "single" && L.target !== "new") ? game.playlists.get(L.target) : null;
       const playlist = existing ?? await createPlaylist(folderName);
       const have = new Set(playlist.sounds.map(s => s.path));
       const sortBase = nextSort(playlist);
@@ -948,6 +1012,7 @@ export class MusicManager extends ApplicationV2 {
       this.selectedId = playlist.id;
       this._updateTask(task, { status: "done", progress: 1, stage: t("Local.GroupDone", { added: data.length, total: files.length }) });
       ui.notifications.info(t("ImportSummary", { added: data.length, failed: 0 }));
+      if (station) await this._createRadio(station, [playlist]);
     } catch (err) {
       this._updateTask(task, { status: "error", error: err.message });
       ui.notifications.error(err.message);
@@ -1086,13 +1151,20 @@ export class MusicManager extends ApplicationV2 {
     const entries = O.info?.entries.filter(e => e.checked) ?? [];
     if (!entries.length) return ui.notifications.warn(t("Online.NothingSelected"));
     const source = setting("uploadSource");
+    const radio = this._wantsRadio(O);
+    const newName = O.name.trim() || O.info.title || "Music";
+    let station = null;
+    if (radio) {
+      station = await this._promptRadio(newName, [newName]);
+      if (!station) return;
+    }
     this.busy = true;
     this.render();
     let ok = 0;
     let failed = 0;
     try {
-      const existing = (O.target !== "new") ? game.playlists.get(O.target) : null;
-      const playlist = existing ?? await createPlaylist(O.name.trim() || O.info.title || "Music");
+      const existing = (!radio && O.target !== "new") ? game.playlists.get(O.target) : null;
+      const playlist = existing ?? await createPlaylist(newName);
       const dir = joinPath(O.dir || setting("uploadDir"), safeFileName(playlist.name, 60));
       await ensureDirectory(source, dir);
       const used = new Set();
@@ -1136,6 +1208,7 @@ export class MusicManager extends ApplicationV2 {
       const msg = t("ImportSummary", { added: ok, failed });
       if (failed) ui.notifications.warn(msg);
       else ui.notifications.info(msg);
+      if (station) await this._createRadio(station, [playlist]);
     } catch (err) {
       ui.notifications.error(err.message);
     } finally {

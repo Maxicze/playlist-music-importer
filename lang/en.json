@@ -97,7 +97,8 @@
       "Import": "Import ({count})",
       "NoFiles": "No audio files selected.",
       "SkippedNonAudio": "Skipped {count} files that are not supported audio.",
-      "GroupDone": "{added} of {total} added"
+      "GroupDone": "{added} of {total} added",
+      "ImportRadio": "Import & create station ({count})"
     },
     "Server": {
       "Header": "Folder already on the server",
@@ -119,7 +120,8 @@
       "ClearAll": "Clear all",
       "ListEmpty": "The list is empty.",
       "EditTitle": "Click to rename – the track and the file will get this name",
-      "Original": "Original name: {title}"
+      "Original": "Original name: {title}",
+      "ImportRadio": "Download & create station ({count})"
     },
     "Helper": {
       "Checking": "Checking helper connection…",
@@ -209,6 +211,12 @@
         "Hint": "When the helper is not running, the module starts it (after a one-time consent) when you open the YouTube/SoundCloud tab."
       }
     },
-    "Cancel": "Cancel"
+    "Cancel": "Cancel",
+    "Radio": {
+      "Create": "Create a radio station",
+      "Hint": "Imports into a new playlist and turns it straight into a station in Radio Stations. Clicking Import first opens the station form.",
+      "NoTracks": "Nothing was imported – the radio station was not created.",
+      "Created": "Radio station {name} ({freq} MHz) is on air."
+    }
   }
 }

@@ -97,7 +97,8 @@
       "Import": "Importuj ({count})",
       "NoFiles": "Nie wybrano żadnych plików audio.",
       "SkippedNonAudio": "Pominięto {count} plików, które nie są obsługiwanym audio.",
-      "GroupDone": "dodano {added} z {total}"
+      "GroupDone": "dodano {added} z {total}",
+      "ImportRadio": "Importuj i utwórz stację ({count})"
     },
     "Server": {
       "Header": "Folder, który już jest na serwerze",
@@ -119,7 +120,8 @@
       "ClearAll": "Wyczyść wszystko",
       "ListEmpty": "Lista jest pusta.",
       "EditTitle": "Kliknij, aby zmienić nazwę – tak będzie się nazywał utwór i plik",
-      "Original": "Oryginalna nazwa: {title}"
+      "Original": "Oryginalna nazwa: {title}",
+      "ImportRadio": "Pobierz i utwórz stację ({count})"
     },
     "Helper": {
       "Checking": "Sprawdzam połączenie z helperem…",
@@ -209,6 +211,12 @@
         "Hint": "Gdy helper nie działa, moduł sam go uruchomi (po jednorazowej zgodzie) przy wejściu w zakładkę YouTube/SoundCloud."
       }
     },
-    "Cancel": "Anuluj"
+    "Cancel": "Anuluj",
+    "Radio": {
+      "Create": "Utwórz stację radiową",
+      "Hint": "Import trafi do nowej playlisty, z której od razu powstanie stacja w module Radio. Kliknięcie Importuj najpierw otwiera formularz stacji.",
+      "NoTracks": "Nic nie zaimportowano – stacja radiowa nie została utworzona.",
+      "Created": "Stacja {name} ({freq} MHz) nadaje."
+    }
   }
 }
